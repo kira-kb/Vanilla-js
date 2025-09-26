@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* .parent {
+        text-decoration: none;
+        background-image: (
+          linear-gradient(
+            transparent 0%,
+            transparent 90%,
+            hotpink 90%,
+            hotpink 100%
+          )
+        );
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        background-position-x: right;
+        transition: background-size 300ms;
+      }
+      .parent:hover {
+        background-size: 100% 100%;
+        background-position-x: left;
+      } */
+      .parent {
+        font-size: 3em;
+        position: relative;
+        margin-left: 20px;
+      }
+      a {
+        text-decoration: none;
+        display: flex;
+      }
+      .parent::after {
+        content: '';
+        width: 0%;
+        height: 2px;
+        position: absolute;
+        background-color: hotpink;
+        left: 0;
+        bottom: 0;
+        transition: width 1s;
+      }
+      .parent:hover::after {
+        width: 100%;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 0;
+      }
+      .length::after {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <div class="parent a1"><a href="#" class="a" mele="1">home</a></div>
+      <div class="parent a2"><a href="#" class="a" mele="2">home</a></div>
+      <div class="parent a3"><a href="#" class="a" mele="3">home</a></div>
+      <div class="parent a4"><a href="#" class="a" mele="4">home</a></div>
+    </div>
+
+    <script>
+      const menu = document.querySelector('.nav');
+      const tabs = document.querySelectorAll('.parent');
+      menu.addEventListener('click', e => {
+        // tabs.forEach(tags => tags.preventDefault());
+        if (e.target.classList.contains('a')) {
+          //   console.log(e.target);
+          tabs.forEach(tags => {
+            tags.classList.remove('length');
+
+            document
+              .querySelector(`.a${e.target.getAttribute('mele')}`)
+              .classList.add('length');
+          });
+          e.target.classList.add('length');
+        }
+      });
+    </script>
+  </body>
+</html>

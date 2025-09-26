@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      p {
+        width: 300px;
+      }
+      form {
+        /* width: 100%; */
+        background-color: rgb(46, 46, 139);
+        border-radius: 10px;
+        /* margin: 30px; */
+        padding: 30px;
+      }
+      input {
+        margin-bottom: 20px;
+      }
+      .btn {
+        margin-bottom: 20px;
+        float: right;
+        border: 5px solid blueviolet;
+        border-radius: 50px;
+        background-color: rgb(85, 186, 211);
+        color: rgb(104, 74, 38);
+        font-size: 20px;
+      }
+      .overlay {
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 100%;
+        height: 100%;
+
+        z-index: 10;
+        position: fixed;
+        top: 0;
+        left: 0;
+        /* filter: blur(0px); */
+      }
+      .modal {
+        border: 10px solid rgb(191, 126, 252);
+        border-radius: 20px;
+        margin: 30px;
+        /* padding: 10px; */
+        top: 50;
+        left: 50;
+        width: 300px;
+        z-index: 1000;
+        position: fixed;
+      }
+      .hidden {
+        visibility: hidden;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates
+      corporis sed veritatis officiis sapiente pariatur at. Facere quam, laborum
+      aliquam rerum sequi totam dignissimos! Voluptatem impedit earum beatae
+      dolores debitis.
+    </p>
+    <div class="count" num="100"></div>
+    <div class="modal hidden">
+      <form action="">
+        <button class="btn">&times;</button><br />
+        <input type="text" name="" id="" />
+        <input type="text" name="" id="" />
+        <input type="email" name="" id="" /><br />
+        <input type="button" value="Login" />
+        <input
+          type="color"
+          name="color__sellector"
+          customAttribute="this is a custom attribute"
+          class="color"
+        />
+      </form>
+    </div>
+    <div class="overlay hidden"></div>
+
+    <script src="code.js"></script>
+  </body>
+</html>

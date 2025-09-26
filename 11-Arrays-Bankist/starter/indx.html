@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .view {
+        opacity: 100;
+        transition: 10.5ms;
+        background-color: rgba(192, 155, 155, 0.5);
+        border: 2px solid rgb(255, 145, 145);
+        border-radius: 10px;
+        margin: auto;
+      }
+      .shaddow {
+        background-color: rgba(177, 139, 104, 0.5);
+        width: 80%;
+        margin: 30px;
+        padding: 30px;
+        border-radius: 10px;
+      }
+      .mod {
+        display: none;
+      }
+      .mod:hover {
+        background-color: rgb(187, 161, 123);
+        padding: 1px;
+        margin: 2px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="btn">tnt</button>
+    <p class="par">displayed message</p>
+    <div class="view">
+      <div class="shaddow">
+        <div class="mod">
+          <ul>
+            <li>kira</li>
+            <li>aman</li>
+            <li>efi</li>
+            <li>rich</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let val = 'none';
+      document.querySelector('.btn').addEventListener('click', () => {
+        if (val === 'none') {
+          val = 'flex';
+          document.querySelector('.mod').style.display = val;
+        } else {
+          val = 'none';
+          document.querySelector('.mod').style.display = val;
+        }
+      });
+      const arr = [1, 2, 3, 4, 5];
+      arr.push(6); // add element from the end
+      arr.unshift(0); // add element from the start
+      console.log(arr);
+
+      arr.pop(6);
+      arr.shift(0);
+      arr.splice(3, 2, 4);
+      console.log(arr);
+    </script>
+  </body>
+</html>

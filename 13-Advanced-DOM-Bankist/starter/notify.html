@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      [data-notification-count] {
+        position: relative;
+      }
+      [data-notification-count]::before {
+        content: attr(data-notification-count);
+        position: absolute;
+        top: -0.75em;
+        right: -0.75em;
+        width: 1.5em;
+        height: 1.5em;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background-color: red;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <button data-notification-count="0">Bell Icon</button>
+    <script>
+      const btn = document.querySelector('button');
+      btn.addEventListener('click', () => {
+        let i = +btn.dataset.notificationCount + 1;
+        btn.setAttribute('data-notification-count', i);
+      });
+    </script>
+  </body>
+</html>
